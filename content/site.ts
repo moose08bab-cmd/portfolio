@@ -48,9 +48,7 @@ export const site = {
   ],
 
   socials: [
-    { label: "YouTube", href: "https://youtube.com/" },
-    { label: "TikTok", href: "https://tiktok.com/" },
-    { label: "Instagram", href: "https://instagram.com/" },
+    { label: "YouTube", href: "https://www.youtube.com/@cliparts-w7p" },
   ],
 };
 
