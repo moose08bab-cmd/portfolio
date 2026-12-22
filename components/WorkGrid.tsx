@@ -15,11 +15,15 @@ const LABEL: Record<Category, string> = { video: "Video", web: "Web", design: "D
 export default function WorkGrid({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<"all" | Category>("all");
   const shown = filter === "all" ? projects : projects.filter((p) => p.category === filter);
+  // Only offer filters for categories that have projects; hide the bar if there's just one.
+  const present = new Set(projects.map((p) => p.category));
+  const filters = FILTERS.filter((f) => f.key === "all" || present.has(f.key));
 
   return (
     <>
+      {present.size > 1 && (
       <div className="filters" role="tablist" aria-label="Filter work">
-        {FILTERS.map((f) => (
+        {filters.map((f) => (
           <button
             key={f.key}
             role="tab"
@@ -31,6 +35,7 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
           </button>
         ))}
       </div>
+      )}
 
       <div className="grid">
         {shown.map((p) => (

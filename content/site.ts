@@ -20,7 +20,7 @@ export type Project = {
 };
 
 export const site = {
-  name: "Your Name",
+  name: "Clip Flow",
   role: "Video editor · Developer · Designer",
   tagline: "I make clips that stop the scroll, sites that load fast, and visuals people remember.",
   location: "Your City",
@@ -57,43 +57,11 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "Portfolio Site",
-    category: "web",
-    description: "This site: built with Next.js and React, fully responsive, dark by design.",
-    year: "2026",
-    tags: ["Next.js", "React", "TypeScript"],
-    href: "#",
-  },
-  {
-    title: "Brand Identity Concept",
-    category: "design",
-    description: "Logo, color system and social templates for a fictional streetwear label.",
-    year: "2026",
-    tags: ["Branding", "Figma"],
-    href: "#",
-  },
-  {
     title: "Short-form Clip Series",
     category: "video",
     description: "A run of 30-second clips with captions and hooks built for retention.",
     year: "2025",
     tags: ["Shorts", "Captions", "Hooks"],
-    href: "#",
-  },
-  {
-    title: "Landing Page Build",
-    category: "web",
-    description: "A conversion-focused landing page with animations and a contact form.",
-    year: "2025",
-    tags: ["HTML/CSS", "JavaScript"],
-    href: "#",
-  },
-  {
-    title: "Thumbnail Pack",
-    category: "design",
-    description: "Bold, high-contrast thumbnails designed to lift click-through rate.",
-    year: "2025",
-    tags: ["Photoshop", "Thumbnails"],
     href: "#",
   },
 ];
