@@ -21,8 +21,8 @@ export type Project = {
 
 export const site = {
   name: "Clip Flow",
-  role: "Video editor · Developer · Designer",
-  tagline: "I make clips that stop the scroll, sites that load fast, and visuals people remember.",
+  role: "Video editor · Short-form clips · Reels",
+  tagline: "I edit clips that stop the scroll and keep people watching to the last second.",
   location: "Your City",
   email: "you@example.com",
   available: true, // shows the "Open to work" badge
@@ -33,16 +33,15 @@ export const site = {
   ],
 
   skills: {
-    Video: ["Premiere Pro", "After Effects", "CapCut", "DaVinci Resolve"],
-    Web: ["React", "Next.js", "TypeScript", "CSS"],
-    Design: ["Figma", "Photoshop", "Illustrator", "Branding"],
+    Editing: ["Premiere Pro", "CapCut", "DaVinci Resolve"],
+    "Motion & effects": ["After Effects", "Motion graphics", "Transitions"],
+    "Short-form": ["Hooks", "Captions", "Sound design", "Color grading"],
   } as Record<string, string[]>,
 
   socials: [
     { label: "YouTube", href: "https://youtube.com/" },
     { label: "TikTok", href: "https://tiktok.com/" },
     { label: "Instagram", href: "https://instagram.com/" },
-    { label: "GitHub", href: "https://github.com/" },
   ],
 };
 

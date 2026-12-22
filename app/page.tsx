@@ -26,13 +26,13 @@ export default function Home() {
             </p>
           )}
           <h1>
-            {site.role.split(" · ").map((r) => (
-              <span key={r} className="hero-line">
-                {r}
-                <span className="accent">.</span>
-              </span>
-            ))}
+            <span className="hero-line">{site.name.split(" ")[0]}</span>
+            <span className="hero-line">
+              {site.name.split(" ").slice(1).join(" ")}
+              <span className="accent">.</span>
+            </span>
           </h1>
+          <p className="role">{site.role}</p>
           <p className="lede">{site.tagline}</p>
           <div className="hero-actions">
             <a href="#work" className="btn">See my work</a>
@@ -74,7 +74,7 @@ export default function Home() {
           <h2>
             Got a project<span className="accent">?</span>
           </h2>
-          <p className="lede">Clips, sites, or something in between. Let&apos;s talk.</p>
+          <p className="lede">Clips, reels, edits. Send me the footage and let&apos;s talk.</p>
           <a href={`mailto:${site.email}`} className="email">{site.email}</a>
           <ul className="socials">
             {site.socials.map((s) => (
