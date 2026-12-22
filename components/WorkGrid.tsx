@@ -38,37 +38,63 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
       )}
 
       <div className="grid">
-        {shown.map((p) => (
-          <a
-            key={p.title}
-            href={p.href || undefined}
-            target={p.href?.startsWith("http") ? "_blank" : undefined}
-            rel="noreferrer"
-            className={`card ${p.featured && filter === "all" ? "featured" : ""}`}
-          >
-            <div
-              className={`thumb thumb-${p.category}`}
-              style={p.thumbnail ? { backgroundImage: `url(${p.thumbnail.startsWith("/") ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + p.thumbnail : p.thumbnail})` } : undefined}
-            >
-              {!p.thumbnail && <span className="thumb-mark">{LABEL[p.category]}</span>}
-              {p.category === "video" && <span className="play" aria-hidden>▶</span>}
-            </div>
-            <div className="card-body">
-              <div className="card-meta">
-                <span>{LABEL[p.category]}</span>
-                <span>{p.year}</span>
+        {shown.map((p) =>
+          p.youtubeId ? (
+            <article key={p.title} className="card short">
+              <div className="embed">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${p.youtubeId}?rel=0&playsinline=1`}
+                  title={p.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
               </div>
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
-              <ul className="tags">
-                {p.tags.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </a>
-        ))}
+              <CardBody p={p} />
+              {p.href && (
+                <a className="watch" href={p.href} target="_blank" rel="noreferrer">
+                  Watch on YouTube ↗
+                </a>
+              )}
+            </article>
+          ) : (
+            <a
+              key={p.title}
+              href={p.href || undefined}
+              target={p.href?.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className={`card ${p.featured && filter === "all" ? "featured" : ""}`}
+            >
+              <div
+                className={`thumb thumb-${p.category}`}
+                style={p.thumbnail ? { backgroundImage: `url(${p.thumbnail.startsWith("/") ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + p.thumbnail : p.thumbnail})` } : undefined}
+              >
+                {!p.thumbnail && <span className="thumb-mark">{LABEL[p.category]}</span>}
+                {p.category === "video" && <span className="play" aria-hidden>▶</span>}
+              </div>
+              <CardBody p={p} />
+            </a>
+          ),
+        )}
       </div>
     </>
+  );
+}
+
+function CardBody({ p }: { p: Project }) {
+  return (
+    <div className="card-body">
+      <div className="card-meta">
+        <span>{LABEL[p.category]}</span>
+        <span>{p.year}</span>
+      </div>
+      <h3>{p.title}</h3>
+      <p>{p.description}</p>
+      <ul className="tags">
+        {p.tags.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+    </div>
   );
 }

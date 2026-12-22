@@ -43,7 +43,7 @@ export default function Home() {
         <section id="work" className="wrap section">
           <div className="section-head">
             <h2>Selected work</h2>
-            <span className="count">{String(projects.length).padStart(2, "0")} projects</span>
+            <span className="count">{String(projects.length).padStart(2, "0")} {projects.length === 1 ? "project" : "projects"}</span>
           </div>
           <WorkGrid projects={projects} />
         </section>

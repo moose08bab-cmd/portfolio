@@ -15,6 +15,8 @@ export type Project = {
   href?: string;
   /** Optional image in /public, e.g. "/work/my-clip.jpg". Without one, a gradient is shown. */
   thumbnail?: string;
+  /** YouTube video ID (the part after watch?v= or /shorts/). Shows a playable vertical embed. */
+  youtubeId?: string;
   /** Show this project bigger at the top of the grid. */
   featured?: boolean;
 };
@@ -41,20 +43,12 @@ export const site = {
 
 export const projects: Project[] = [
   {
-    title: "Highlight Reel 2026",
+    title: "Product Review: Matte Black Wireless Earbuds",
     category: "video",
-    description: "A fast-cut montage of the year's best moments, edited for vertical and widescreen.",
+    description: "Product first look: clean design, matte finish, a case that fits in your palm.",
     year: "2026",
-    tags: ["Editing", "Color", "Sound design"],
-    href: "#",
-    featured: true,
-  },
-  {
-    title: "Short-form Clip Series",
-    category: "video",
-    description: "A run of 30-second clips with captions and hooks built for retention.",
-    year: "2025",
-    tags: ["Shorts", "Captions", "Hooks"],
-    href: "#",
+    tags: ["Product", "AI video"],
+    youtubeId: "NqAvzO-HI5A",
+    href: "https://youtube.com/shorts/NqAvzO-HI5A",
   },
 ];
