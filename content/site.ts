@@ -28,10 +28,10 @@ export const site = {
   available: true, // shows the "Open to work" badge
 
   about: [
-    "Short intro: who you are and what you love making. Two or three sentences is plenty.",
-    "A second paragraph for how you work, who you've worked with, or what you're looking for next.",
+    "I'm a creator obsessed with short-form video and what AI can do for it. Clip Flow is where I turn ideas into scroll-stopping clips: product showcases, promos and social content built for TikTok, Reels and YouTube Shorts.",
+    "I help businesses show up where their customers actually scroll. Fast turnarounds, strong hooks, clean edits, and AI-powered visuals that make a brand look bigger than its budget.",
+    "If you've got a product, a brand or an idea that needs clips, let's make something people stop for.",
   ],
-
   socials: [
     { label: "YouTube", href: "https://youtube.com/" },
     { label: "TikTok", href: "https://tiktok.com/" },
