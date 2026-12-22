@@ -63,6 +63,20 @@ export default function Home() {
             Got a project<span className="accent">?</span>
           </h2>
           <p className="lede">Clips, reels, edits. Send me the footage and let&apos;s talk.</p>
+          <div className="services">
+            {site.services.map((svc, i) => (
+              <div key={svc.name} className="service">
+                <span className="service-num">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{svc.name}</h3>
+                <p>{svc.blurb}</p>
+                <ul>
+                  {svc.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
           <a href={`mailto:${site.email}`} className="email">{site.email}</a>
           <ul className="socials">
             {site.socials.map((s) => (

@@ -34,6 +34,19 @@ export const site = {
     "I help businesses show up where their customers actually scroll. Fast turnarounds, strong hooks, clean edits, and AI-powered visuals that make a brand look bigger than its budget.",
     "If you've got a product, a brand or an idea that needs clips, let's make something people stop for.",
   ],
+  services: [
+    {
+      name: "Video Editing",
+      blurb: "You film it, I make it hit. Send me your raw footage and I'll turn it into polished, scroll-stopping clips ready to post.",
+      points: ["Hooks, cuts and pacing", "Captions and sound design", "Formatted for TikTok, Reels and Shorts"],
+    },
+    {
+      name: "TikTok Growth",
+      blurb: "I make and edit videos for your account on a regular schedule, built to grow your followers and get your brand seen.",
+      points: ["Content ideas and scripts", "Consistent weekly clips", "Built around what's trending"],
+    },
+  ],
+
   socials: [
     { label: "YouTube", href: "https://youtube.com/" },
     { label: "TikTok", href: "https://tiktok.com/" },
