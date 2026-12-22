@@ -32,12 +32,6 @@ export const site = {
     "A second paragraph for how you work, who you've worked with, or what you're looking for next.",
   ],
 
-  skills: {
-    Editing: ["Premiere Pro", "CapCut", "DaVinci Resolve"],
-    "Motion & effects": ["After Effects", "Motion graphics", "Transitions"],
-    "Short-form": ["Hooks", "Captions", "Sound design", "Color grading"],
-  } as Record<string, string[]>,
-
   socials: [
     { label: "YouTube", href: "https://youtube.com/" },
     { label: "TikTok", href: "https://tiktok.com/" },

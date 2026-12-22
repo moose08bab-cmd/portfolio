@@ -56,18 +56,6 @@ export default function Home() {
             ))}
             <p className="muted">Based in {site.location}.</p>
           </div>
-          <div className="skills">
-            {Object.entries(site.skills).map(([group, items]) => (
-              <div key={group} className="skill-group">
-                <h3>{group}</h3>
-                <ul>
-                  {items.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </section>
 
         <section id="contact" className="wrap section contact">
