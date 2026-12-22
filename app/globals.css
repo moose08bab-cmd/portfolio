@@ -192,3 +192,33 @@ ul { list-style: none; }
 .service li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
 .service .price { color: var(--text); font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; margin: 0 0 12px; }
 .service .price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+
+/* Side tab to pricing */
+.side-tab {
+  position: fixed; right: 0; top: 50%; z-index: 9;
+  transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
+  background: var(--accent); color: #000; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em;
+  padding: 18px 10px; border-radius: 0 10px 10px 0;
+  transition: padding 0.2s;
+}
+.side-tab:hover { padding-right: 16px; }
+@media (max-width: 760px) { .side-tab { font-size: 0.75rem; padding: 14px 7px; } }
+
+.pricing-link { margin-top: 28px; }
+.pricing-link a { color: var(--accent); font-weight: 600; }
+.pricing-link a:hover { text-decoration: underline; }
+
+/* Pricing page */
+.pricing-hero { padding-bottom: 40px; }
+.pricing-title { margin-top: 12px; font-size: clamp(3rem, 10vw, 8rem) !important; }
+.pricing-cards { margin-top: 0; }
+.service { display: flex; flex-direction: column; }
+.service-btn { margin-top: 24px; align-self: flex-start; }
+.pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.pay { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.pay h3 { font-size: 1.3rem; }
+.pay p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.steps li { border-top: 2px solid var(--accent); padding-top: 18px; }
+.steps h3 { font-size: 1.2rem; margin: 6px 0 6px; }
+.steps p { color: var(--muted); font-size: 0.95rem; }

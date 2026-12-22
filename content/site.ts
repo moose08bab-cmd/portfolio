@@ -50,6 +50,13 @@ export const site = {
     },
   ],
 
+  // Shown on the Pricing page. Add your handle to show it, e.g. handle: "$clipflow".
+  payments: [
+    { name: "PayPal", handle: "" },
+    { name: "Zelle", handle: "" },
+    { name: "Cash App", handle: "" },
+  ],
+
   socials: [
     { label: "YouTube", href: "https://www.youtube.com/@cliparts-w7p" },
   ],

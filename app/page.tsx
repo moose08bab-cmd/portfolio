@@ -1,3 +1,5 @@
+import Link from "next/link";
+import Nav from "@/components/Nav";
 import WorkGrid from "@/components/WorkGrid";
 import { projects, site } from "@/content/site";
 
@@ -6,17 +8,7 @@ export default function Home() {
 
   return (
     <>
-      <header className="nav">
-        <a href="#top" className="logo">
-          {site.name}
-          <span className="accent">.</span>
-        </a>
-        <nav>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact" className="nav-cta">Contact</a>
-        </nav>
-      </header>
+      <Nav />
 
       <main id="top">
         <section className="hero wrap">
@@ -79,6 +71,9 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p className="pricing-link">
+            <Link href="/pricing">See pricing &amp; payment options →</Link>
+          </p>
           <a href={`mailto:${site.email}`} className="email">{site.email}</a>
           <ul className="socials">
             {site.socials.map((s) => (
