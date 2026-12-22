@@ -67,6 +67,9 @@ export default function Home() {
               <div key={svc.name} className="service">
                 <span className="service-num">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{svc.name}</h3>
+                <p className="price">
+                  {svc.price} <span>{svc.per}</span>
+                </p>
                 <p>{svc.blurb}</p>
                 <ul>
                   {svc.points.map((pt) => (

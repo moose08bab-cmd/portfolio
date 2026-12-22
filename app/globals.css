@@ -190,3 +190,5 @@ ul { list-style: none; }
 .service ul { margin-top: 16px; display: grid; gap: 8px; }
 .service li { padding-left: 22px; position: relative; font-size: 0.95rem; }
 .service li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.service .price { color: var(--text); font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; margin: 0 0 12px; }
+.service .price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }

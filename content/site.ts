@@ -36,13 +36,17 @@ export const site = {
   services: [
     {
       name: "Video Editing",
+      price: "$25",
+      per: "per clip",
       blurb: "You film it, I make it hit. Send me your raw footage and I'll turn it into polished, scroll-stopping clips ready to post.",
       points: ["Hooks, cuts and pacing", "Captions and sound design", "Formatted for TikTok, Reels and Shorts"],
     },
     {
       name: "TikTok Growth",
-      blurb: "I make and edit videos for your account on a regular schedule, built to grow your followers and get your brand seen.",
-      points: ["Content ideas and scripts", "Consistent weekly clips", "Built around what's trending"],
+      price: "$100",
+      per: "per week · 3 videos",
+      blurb: "Every week I make and edit 3 videos for your account, built to help grow your page, gain followers and get your brand seen.",
+      points: ["Content ideas and scripts", "3 new videos every week", "Built around what's trending"],
     },
   ],
 
