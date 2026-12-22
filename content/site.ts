@@ -25,7 +25,6 @@ export const site = {
   name: "Clip Flow",
   role: "Video editor · Short-form clips · Reels",
   tagline: "I edit clips that stop the scroll and keep people watching to the last second.",
-  location: "Your City",
   email: "getclipflowstudio@gmail.com",
   available: true, // shows the "Open to work" badge
 

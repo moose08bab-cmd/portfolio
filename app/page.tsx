@@ -54,7 +54,6 @@ export default function Home() {
             {site.about.map((para) => (
               <p key={para}>{para}</p>
             ))}
-            <p className="muted">Based in {site.location}.</p>
           </div>
         </section>
 
