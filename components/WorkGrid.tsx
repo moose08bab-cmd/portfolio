@@ -1,0 +1,69 @@
+"use client";
+
+import { useState } from "react";
+import type { Category, Project } from "@/content/site";
+
+const FILTERS: { key: "all" | Category; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "video", label: "Video" },
+  { key: "web", label: "Web" },
+  { key: "design", label: "Design" },
+];
+
+const LABEL: Record<Category, string> = { video: "Video", web: "Web", design: "Design" };
+
+export default function WorkGrid({ projects }: { projects: Project[] }) {
+  const [filter, setFilter] = useState<"all" | Category>("all");
+  const shown = filter === "all" ? projects : projects.filter((p) => p.category === filter);
+
+  return (
+    <>
+      <div className="filters" role="tablist" aria-label="Filter work">
+        {FILTERS.map((f) => (
+          <button
+            key={f.key}
+            role="tab"
+            aria-selected={filter === f.key}
+            className={filter === f.key ? "chip active" : "chip"}
+            onClick={() => setFilter(f.key)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid">
+        {shown.map((p) => (
+          <a
+            key={p.title}
+            href={p.href || undefined}
+            target={p.href?.startsWith("http") ? "_blank" : undefined}
+            rel="noreferrer"
+            className={`card ${p.featured && filter === "all" ? "featured" : ""}`}
+          >
+            <div
+              className={`thumb thumb-${p.category}`}
+              style={p.thumbnail ? { backgroundImage: `url(${p.thumbnail.startsWith("/") ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + p.thumbnail : p.thumbnail})` } : undefined}
+            >
+              {!p.thumbnail && <span className="thumb-mark">{LABEL[p.category]}</span>}
+              {p.category === "video" && <span className="play" aria-hidden>▶</span>}
+            </div>
+            <div className="card-body">
+              <div className="card-meta">
+                <span>{LABEL[p.category]}</span>
+                <span>{p.year}</span>
+              </div>
+              <h3>{p.title}</h3>
+              <p>{p.description}</p>
+              <ul className="tags">
+                {p.tags.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </a>
+        ))}
+      </div>
+    </>
+  );
+}

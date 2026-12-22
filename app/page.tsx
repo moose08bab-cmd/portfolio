@@ -1,0 +1,95 @@
+import WorkGrid from "@/components/WorkGrid";
+import { projects, site } from "@/content/site";
+
+export default function Home() {
+  const year = new Date().getFullYear();
+
+  return (
+    <>
+      <header className="nav">
+        <a href="#top" className="logo">
+          {site.name}
+          <span className="accent">.</span>
+        </a>
+        <nav>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact" className="nav-cta">Contact</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section className="hero wrap">
+          {site.available && (
+            <p className="badge">
+              <span className="dot" /> Open to work
+            </p>
+          )}
+          <h1>
+            {site.role.split(" · ").map((r) => (
+              <span key={r} className="hero-line">
+                {r}
+                <span className="accent">.</span>
+              </span>
+            ))}
+          </h1>
+          <p className="lede">{site.tagline}</p>
+          <div className="hero-actions">
+            <a href="#work" className="btn">See my work</a>
+            <a href={`mailto:${site.email}`} className="btn ghost">Get in touch</a>
+          </div>
+        </section>
+
+        <section id="work" className="wrap section">
+          <div className="section-head">
+            <h2>Selected work</h2>
+            <span className="count">{String(projects.length).padStart(2, "0")} projects</span>
+          </div>
+          <WorkGrid projects={projects} />
+        </section>
+
+        <section id="about" className="wrap section about">
+          <div>
+            <h2>About</h2>
+            {site.about.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+            <p className="muted">Based in {site.location}.</p>
+          </div>
+          <div className="skills">
+            {Object.entries(site.skills).map(([group, items]) => (
+              <div key={group} className="skill-group">
+                <h3>{group}</h3>
+                <ul>
+                  {items.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="wrap section contact">
+          <h2>
+            Got a project<span className="accent">?</span>
+          </h2>
+          <p className="lede">Clips, sites, or something in between. Let&apos;s talk.</p>
+          <a href={`mailto:${site.email}`} className="email">{site.email}</a>
+          <ul className="socials">
+            {site.socials.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noreferrer">{s.label} ↗</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+
+      <footer className="wrap footer">
+        <span>© {year} {site.name}</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </>
+  );
+}
